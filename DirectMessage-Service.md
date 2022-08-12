@@ -1,5 +1,4 @@
 # Direct Message
-##  순서도
 
 ![Alt Text](https://user-images.githubusercontent.com/32666657/184266336-0933d71e-2463-42d5-8e93-7b11bd800483.png)
 
@@ -14,10 +13,10 @@
 
 <br>
 
-## 설명
+## Description
 1. Client가 로그인을 성공하고 서비스를 이용할 준비를 마쳤다.
 
-2. 서버는 사용자의 ID와 Connection ID를 {key:value} 형태로 `Connection Manager`에 저장해둔다. <sup>[1](#1)</sup>
+2. 서버는 사용자의 ID와 Connection ID를 {key:value} 형태로 `Connection Manager`에 저장해둔다.<sup>[1](#1)</sup>
 
 3. Client에서 chat창을 연다.
 
@@ -25,11 +24,12 @@
 
 5. Client에서 Direct Message를 다른 Client에게 보낸다.
 
-6. 소켓을 통해 메시지 정보가 `DirectMessageHub`에 보내지면 메시지를 파씽하고 비동기적으로 `Redis`에 저장한다. `Redis`에서 저장하는 동시에 `2번`에서 저장한 `Connection Manager`를 이용해 받는 사람의 Connection ID를 가져와 상대 Client에게 메시지를 보낸다. <sup>[2](#2)</sup>
+6. 소켓을 통해 메시지 정보가 `DirectMessageHub`에 보내지면 메시지를 파씽하고 비동기적으로 `Redis`에 저장한다.<sup>[2](#2)</sup> `Redis`에서 저장하는 동시에 `2번`에서 저장한 `Connection Manager`를 이용해 받는 사람의 Connection ID를 가져와 상대 Client에게 메시지를 보낸다.
 
+7. `Redis`에 저장된 데이터는 멀티쓰레드 세이프한 [`Channel<T>`](https://docs.microsoft.com/ko-kr/dotnet/api/system.threading.channels.channel-1?view=net-6.0)을 통해 DB 삽입 쓰레드와 pub/sub구조로 연결된다. [`Channel<T>`](https://docs.microsoft.com/ko-kr/dotnet/api/system.threading.channels.channel-1?view=net-6.0)에 입력되는 데이터는 [비동기 스트림 방식](https://docs.microsoft.com/ko-kr/dotnet/api/system.collections.generic.iasyncenumerable-1?view=net-6.0)으로 DB 삽입 쓰레드에서 데이터를 폴링해 DB에 영구 저장된다.
 #
 
-### 각주
+### Footnote
 <a name="1">1</a>: `SignalR`은 각 Client마다 자신의 Connection Id를 갖고 Application은 Client를 User의 `DB` Primarykey로 구분하기 때문에 둘의 연결관계를 만들어 줘야 `SignalR`입장에서는 들어온 메시지에 들어있는 Id를 이용해 올바른 Client에게 응답을 전달할 수 있다.
 
-<a name="2">2</a>: `Redis`에 저장 된 데이터는 [`Channel<T>`](https://docs.microsoft.com/ko-kr/dotnet/api/system.threading.channels.channel-1?view=net-6.0)을 이용한 `pub/sub`구조로 된 설계로 비동기적으로 `DB`에 영구 저장된다.
+<a name="2">2</a>: 응답성이 중요한 소켓통신에서 `DB`에 저장되는 지연시간을 최소화 하기 위해 빠른  `Redis`에 저장 후 다른 쓰레드로 `DB`에 영구 저장한다.

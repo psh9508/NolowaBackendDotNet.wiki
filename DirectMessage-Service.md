@@ -2,16 +2,12 @@
 
 ![Alt Text](https://user-images.githubusercontent.com/32666657/184266336-0933d71e-2463-42d5-8e93-7b11bd800483.png)
 
-<br>
-
 ## Nuget Packages
 |`NAME`|`REASON FOR USE`|
 |:---:|:----:
 |SignalR|소켓을 사용한 실시간 통신을 하기 위해서|
 |Redis|실시간 통신의 응답성을 향상시켜 주기 위해서|
 |Entity Framework CORE|ORM|
-
-<br>
 
 ## Description
 1. Client가 로그인을 성공하고 서비스를 이용할 준비를 마쳤다.
@@ -27,6 +23,9 @@
 6. 소켓을 통해 메시지 정보가 `DirectMessageHub`에 보내지면 메시지를 파씽하고 비동기적으로 `Redis`에 저장한다.<sup>[2](#2)</sup> `Redis`에서 저장하는 동시에 `2번`에서 저장한 `Connection Manager`를 이용해 받는 사람의 Connection ID를 가져와 상대 Client에게 메시지를 보낸다.
 
 7. `Redis`에 저장된 데이터는 멀티쓰레드 세이프한 [`Channel<T>`](https://docs.microsoft.com/ko-kr/dotnet/api/system.threading.channels.channel-1?view=net-6.0)을 통해 DB 삽입 쓰레드와 pub/sub구조로 연결된다. [`Channel<T>`](https://docs.microsoft.com/ko-kr/dotnet/api/system.threading.channels.channel-1?view=net-6.0)에 입력되는 데이터는 [비동기 스트림 방식](https://docs.microsoft.com/ko-kr/dotnet/api/system.collections.generic.iasyncenumerable-1?view=net-6.0)으로 DB 삽입 쓰레드에서 데이터를 폴링해 DB에 영구 저장된다.
+
+<br>
+
 #
 
 ### Footnote

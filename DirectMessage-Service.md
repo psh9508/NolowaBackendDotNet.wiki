@@ -32,4 +32,4 @@
 ### 각주
 <a name="1">1</a>: `SignalR`은 각 Client마다 자신의 Connection Id를 갖고 Application은 Client를 User의 `DB` Primarykey로 구분하기 때문에 둘의 연결관계를 만들어 줘야 `SignalR`입장에서는 들어온 메시지에 들어있는 Id를 이용해 올바른 Client에게 응답을 전달할 수 있다.
 
-<a name="1">2</a>: `Redis`에 저장 된 데이터는 [`Channel<T>`](https://docs.microsoft.com/ko-kr/dotnet/api/system.threading.channels.channel-1?view=net-6.0)을 이용한 `pub/sub`구조로 된 설계로 비동기적으로 `DB`에 영구 저장된다.
+<a name="2">2</a>: `Redis`에 저장 된 데이터는 [`Channel<T>`](https://docs.microsoft.com/ko-kr/dotnet/api/system.threading.channels.channel-1?view=net-6.0)을 이용한 `pub/sub`구조로 된 설계로 비동기적으로 `DB`에 영구 저장된다.

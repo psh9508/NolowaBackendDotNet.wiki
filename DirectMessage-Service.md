@@ -1,6 +1,9 @@
 # Direct Message
 
-Direct Message를 받아 처리하는 전체적인 프로세스를 확인하실 수 있습니다.
+## Summary
+빠른 응답성을 요구하는 실시간 채팅 서비스인 Direct Message 서비스에 대해 설명합니다. 실시간 소켓 통신을 위해 `SignalR`을 사용했고 `DB` 저장 시간을 줄이고 빠르게 사용자에게 응답하기 위해 빠른 메모리 `DB`인 `Redis`를 사용했습니다. 사용자가 전달해 온 데이터가 정합성 검사를 통과하면 1차적으로 `Redis`에 저장하고 백그라운드 서비스에서 `DB`로 영구저장 됩니다.
+
+<br>
 
 ![Alt Text](https://user-images.githubusercontent.com/32666657/184266336-0933d71e-2463-42d5-8e93-7b11bd800483.png)
 

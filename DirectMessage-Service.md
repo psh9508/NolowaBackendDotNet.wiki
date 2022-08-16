@@ -31,7 +31,7 @@
 
 <br>
 
-# How to save data to db
+# How to save data to the db
 
 `CacheService`에서 빠른 응답성을 갖으면서 데이터 저장을 하기 위해 `Redis`에 데이터를 전송하고 데이터 저장 유무와 관련없이 바로 리턴한다.
 이렇게 하면 빠른 응답성을 요구하는 채팅 서비스에서 클라이언트는 즉각적인 응답을 받을 수 있다.

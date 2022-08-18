@@ -58,7 +58,7 @@ Social Media Login 기능을 관통하는 가장 중요한 개념은 `OAuth`입�
 `OAuth`에서는 아래와 같은 개념이 등장한다. 
 
 - <b>Resource Server</b> : `OAuth` 서비스를 이용해서 접근을 지원하는 어플리케이션 현재 문맥에서는 소셜 미디어 회사
-- <b>Authorization Server</b> `Resource Server`에서 실제 인증 및 인가를 담당하는 것
+- <b>Authorization Server</b> : `Resource Server`에서 실제 인증 및 인가를 담당하는 것
 - <b>Resource Owner</b> : 서비스를 이용하려는 유저
 - <b>Client</b> : `OAuth`를 이용해 사용자의 허락을 받아 소셜 미디어의 리소스에 접근하는 어플리케이션
 

@@ -37,7 +37,7 @@ Social Media Login 기능을 관통하는 가장 중요한 개념은 `OAuth`입�
     <img src="https://user-images.githubusercontent.com/32666657/185424544-e7c40d99-4380-406f-88d5-6a72413f4f37.png" width=300>
 </div>
 <div align=center>
-     따로 표준이 없었던 핸드폰 충전선들 (이미지는 예시이다) 🤔
+     따로 표준이 없었던 핸드폰 충전선들🤔 (이미지는 예시이다) 
 </div>
 
 <br>

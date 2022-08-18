@@ -69,10 +69,10 @@ Social Media Login 기능을 관통하는 가장 중요한 개념은 `OAuth`입�
 ``` c#
 public interface ISNSLogin
 {
-    // 설정 정보를 이용해 로그인 요청을 할 수 있는 URI를 조합해서 호출한다.
+    // 설정 정보를 이용해 로그인 요청을 할 수 있는 URI를 만들어 반환한다.
     string GetAuthorizationRequestURI();
-    // 설정 정보를 이용해 사용자 로그인 허락에 따른 Redirect URI를 만들고 
-    // Redirect URI에서 온 Access Token을 Http header에 설정한다.
+    // 설정 정보를 이용해 사용자 로그인 허락에 따른 응답을 받기 위한
+    // Redirect URI를 만들고 Redirect URI에서 온 Access Token을 Http header에 설정한다.
     Task<bool> SetAccessTokenAsync(string code);
     // 설정된 Access Token을 이용해서 해당 Social Media에게 사용자의 정보를 얻는다.
     // 이 정보를 이용해 추후에 DB의 값과 비교해 로그인 기능을 수행한다.

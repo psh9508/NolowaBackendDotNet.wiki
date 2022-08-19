@@ -99,7 +99,7 @@ public interface ISNSLogin
 7. `Code`를 이용해 `AccessToken`을 요청한다. 이 과정도 `SetAccessToken(code)`함수로 추상화 되어있다.
 8. 요청받은 `AccessToken`을 `Client`에게 전달한다.
 9. `AccessToken`을 이용해서 유저정보를 요청한다. 이 과정도 `GetUserInfoAsync(accessToken)`으로 추상화 되어있다.
-10. 미리 설정된 만큼의 유저 정보를 받는다. 대게 유저의 아이디, email, 프로필 사진 등을 받는다.
+10. 미리 설정된 만큼의 유저 정보를 받는다. 대체로 유저의 아이디, email, 프로필 사진 등을 받는다.
 11. 유저의 정보를 가지고 로그인 시도를 한다.
 12. 로그인 완료한다.
 

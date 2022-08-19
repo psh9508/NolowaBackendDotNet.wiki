@@ -84,7 +84,7 @@ public interface ISNSLogin
 
 
 
-간략한 `OAuth2.0`의 흐름도를 그려보았다. 이해 하기 쉽게 `Authorization Server`, `Resouce Server` 개념을 `Service Provider`에 통합했다. 그리고 핫핑크색으로 위에 보여드린 `ISNSLogin interface`의 함수들이 언제 호출되는지 표시하였다. `OAuth`표준을 글쓴이가 어떤식으로 `추상화`했는지 확인해보기 바란다.
+간략한 `OAuth2.0`의 흐름도를 그려보았다. 이해 하기 쉽게 `Authorization Server`, `Resouce Server` 개념을 `Service Provider`에 통합했다. 그리고 핫핑크색으로 위에 보여드린 `ISNSLogin interface`의 함수들이 언제 호출되는지 표시하였다. 그림을 잘 보면 `Client`에서 `Serive Provider`로의 호출이 3번 있는 것을 알 수 있다. 이 과정은 `OAuth`표준으로써 모두 통신을 해야하는 부분으로 이 부분을 `추상화`하였다. 그림과 설명을 보고 `OAuth`표준을 글쓴이가 어떤식으로 `추상화`했는지 확인해보기 바란다.
 
 <div align=center>
     <img src="https://user-images.githubusercontent.com/32666657/185642313-0b454ff7-9cf1-423e-89d8-54916b098031.png" width=800>

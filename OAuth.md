@@ -82,3 +82,31 @@ public interface ISNSLogin
 
 ### `OAuth` 흐름도
 
+
+
+간략한 `OAuth2.0`의 흐름도를 그려보았다. 이해 하기 쉽게 `Authorization Server`, `Resouce Server` 개념을 `Service Provider`에 통합했다. 그리고 핫핑크색으로 위에 보여드린 `ISNSLogin interface`의 함수들이 언제 호출되는지 표시하였다. `OAuth`표준을 글쓴이가 어떤식으로 `추상화`했는지 확인해보기 바란다.
+
+<div align=center>
+    <img src="https://user-images.githubusercontent.com/32666657/185642313-0b454ff7-9cf1-423e-89d8-54916b098031.png" width=800>
+</div>
+
+1. 사용자가 현재 앱의 SNSLogin 버튼을 눌러 SNS Login 요청을 한다.
+2. 앱에서는 이미 각 SNS Login 가능한 사이트에 등록된 정보를 가지고 SNS Login 창을 띄워주는 URI를 만든다. 이 과정은 모든 SNS Login에서 진행하므로 `GetAuthorizationRequestURI()`함수로 추상화 하였다.
+3. 승인 페이지를 `Service Provider`에 요청한다.
+4. `Service Provider`는 요청받은 SNS Login 창을 회신한다.
+5. 사용자는 승인을 한다.
+6. 승인을 하면 미리 등록 되어있는 `Redirection URI`로 임시 비밀번호 격인 `Code`를 전송해준다.
+7. `Code`를 이용해 `AccessToken`을 요청한다. 이 과정도 `SetAccessToken(code)`함수로 추상화 되어있다.
+8. 요청받은 `AccessToken`을 `Client`에게 전달한다.
+9. `AccessToken`을 이용해서 유저정보를 요청한다. 이 과정도 `GetUserInfoAsync(accessToken)`으로 추상화 되어있다.
+10. 미리 설정된 만큼의 유저 정보를 받는다. 대게 유저의 아이디, email, 프로필 사진 등을 받는다.
+11. 유저의 정보를 가지고 로그인 시도를 한다.
+12. 로그인 완료한다.
+
+### 글쓴이의 의문
+
+>왜? `6번`의 과정이 필요한 것인가?
+
+>왜? 바로 `Access Token`을 주지 않는건가?
+
+이것에 대한 정답은 스택 오버플로우[(클릭)](https://stackoverflow.com/a/13389335/6536807)에서 볼 수 있다. 감히 완벽한 대답이라고 생각한다. `OAuth2.0`을 표준으로 만들 당시 그들은 세상의 모든 개발자가 유료 인증서를 가지고 `HTTPS`를 구현하고 있을 것이라고 판단하지 않았다. 만약 보안을 위해 그것을 강제하는 하면 `OAuth`의 표준으로써의 가치가 상실 될 수 있다고 판단했다. 그래서 통신 중 가로채여도 괜찮은 임시성 `Code`를 먼저 발급하고 그것을 이용해 `AccessToken`을 안전하게 `Client`에게 전달한다. `AccessToken`은 `HTTP`요청의 일부로써 전송되는 것이 아니라 `해시 조각`이라는 것으로 전달 된다고 한다. 그래서 전송 중 서버나 라우터에서 이것을 가로챌 수 없으며 `2번`과정에서 만들어낸 브라우저에서만 이것을 읽을 수 있다. 이로써 안전하게 `AccessToken`을 전달할 수 있는 것이다.

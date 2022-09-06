@@ -65,7 +65,7 @@ public interface ISNSLogin
 }
 ```
 
-### Google Loging Source Code
+### Google Login Source Code
 [GoogleLoginProvider](https://github.com/psh9508/NolowaBackendDotNet/blob/master/NolowaBackendDotNet/Core/SNSLogin/GoogleLoginProvider.cs)
 
 ### KakaoTalk Login Source Code

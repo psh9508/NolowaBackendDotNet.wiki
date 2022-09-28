@@ -1,6 +1,6 @@
 # SNS Login
 
-## Summary
+## Overview
 국제 표준 `OAuth`를 이용한 Social Media Login 기능이다. `OAuth`라는 국제 표준을 따르기 때문에 Google이나 카카오와 같은 서비스를 표준화된 `inetface`로 추상화 할 수 있고 공통 코드는 `acstract class`를 상속하는 구조를 설계하였다. `OAuth`를 구현하는 다른 Social Media의 로그인 기능을 구현해야 한다면 아래의 설계를 이용하고 몇가지 설정 정보만 추가하면 쉽게 구현이 가능하다. `AuthenticationService`에서는 다양한 Social Media Login 기능을 ISNSLogin 인터페이스로 추상화된 객체로만 소통하므로 [`OCP`](https://ko.wikipedia.org/wiki/%EA%B0%9C%EB%B0%A9-%ED%8F%90%EC%87%84_%EC%9B%90%EC%B9%99)에 맞는 설계가 된다.
 
 <br>
